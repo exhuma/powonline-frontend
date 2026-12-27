@@ -84,13 +84,12 @@ The left/right side of the view display state icons for the stations right
 **before** and **after** this station. The names of these stations are displayed
 in the corner. Those "peek" areas are clickable to navigate to those stations.
 
-The icons in those areas are **brighter if the change happened recently**. And
-the more recent changes are displayed at the top.
+The icons in those areas are **brighter if the change happened recently**. They
+are displayed in the order of the teams.
 
 For example: If a station has recently marked 5 teams as "finished" you will see
-5 green "finished" icons brightly at the top. This gives you an indication that
-those 5 teams will soon arrive at your station and you can prepare for the
-arrival.
+5 bright green "finished" icons. This gives you an indication that those 5 teams
+will soon arrive at your station and you can prepare for the arrival.
 
 If the icons are faded, the change has happened a while ago and the teams have
 probably already passed.

@@ -667,15 +667,6 @@ export class ApiClient {
     const data = await this._json<any[]>(
       `${this.baseUrl}/events/${eventId}/station/${localStationName}/${relation}/dashboard`
     )
-    const statePrecedence: Record<string, number> = {
-      unknown: 10,
-      arrived: 20,
-      finished: 30
-    }
-    data.sort(
-      (a, b) =>
-        (statePrecedence[b.state] || 0) - (statePrecedence[a.state] || 0)
-    )
     data.forEach((item) => {
       item.updatedParsed = item.updated ? moment(item.updated) : null
       if (item.updatedParsed) {
