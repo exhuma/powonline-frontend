@@ -123,7 +123,7 @@ export default defineComponent({
   },
   computed: {
     filteredItems(): AnyTeam[] {
-      if (!this.filterText || this.filterText.length < 3) return this.teams
+      if (!this.filterText || this.filterText.length < 2) return this.teams
       const fltr = this.filterText.toLowerCase()
       return this.teams.filter(
         (t) =>
