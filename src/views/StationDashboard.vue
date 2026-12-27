@@ -15,41 +15,43 @@
         ></state-icon>
       </v-col>
       <v-col cols="10" md="6" class="pa-0">
-        <div
-          class="d-flex align-center justify-space-between px-2 py-1 station-nav-bar"
-        >
-          <v-btn
-            variant="text"
-            density="compact"
-            prepend-icon="mdi-chevron-left"
-            :disabled="!previousStation"
-            @click="goTo('previous')"
-            class="nav-btn"
-            >{{ previousStation || '—' }}</v-btn
+        <div class="station-controls">
+          <div
+            class="d-flex align-center justify-space-between px-2 py-1 station-nav-bar"
           >
-          <span class="stationName text-subtitle-1">{{ stationName }}</span>
-          <v-btn
-            variant="text"
-            density="compact"
-            append-icon="mdi-chevron-right"
-            :disabled="!nextStation"
-            @click="goTo('next')"
-            class="nav-btn"
-            >{{ nextStation || '—' }}</v-btn
-          >
-        </div>
+            <v-btn
+              variant="text"
+              density="compact"
+              prepend-icon="mdi-chevron-left"
+              :disabled="!previousStation"
+              @click="goTo('previous')"
+              class="nav-btn"
+              >{{ previousStation || '—' }}</v-btn
+            >
+            <span class="stationName text-subtitle-1">{{ stationName }}</span>
+            <v-btn
+              variant="text"
+              density="compact"
+              append-icon="mdi-chevron-right"
+              :disabled="!nextStation"
+              @click="goTo('next')"
+              class="nav-btn"
+              >{{ nextStation || '—' }}</v-btn
+            >
+          </div>
 
-        <v-text-field
-          v-model="teamFilter"
-          append-icon="mdi-magnify"
-          clearable
-          density="compact"
-          label="Find a team by name/contact"
-          variant="outlined"
-          @click:clear="onFilterCleared"
-          hint="Filter list of teams by name and/or contact"
-          class="ml-5 mr-5 mt-2"
-        ></v-text-field>
+          <v-text-field
+            v-model="teamFilter"
+            append-icon="mdi-magnify"
+            clearable
+            density="compact"
+            label="Find a team by name/contact"
+            variant="outlined"
+            @click:clear="onFilterCleared"
+            hint="Filter list of teams by name and/or contact"
+            class="ml-5 mr-5 mt-2"
+          ></v-text-field>
+        </div>
 
         <v-alert
           v-if="!isEventLive"
@@ -551,6 +553,13 @@ export default StationDashboard
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.station-controls {
+  position: sticky;
+  top: var(--v-layout-top, 0px);
+  z-index: 2;
+  background-color: rgb(var(--v-theme-background));
 }
 
 .station-nav-bar {
