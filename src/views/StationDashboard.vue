@@ -261,7 +261,7 @@ const StationDashboard = defineComponent({
       return output
     },
     filteredTeams(): unknown[] {
-      if (!this.teamFilter || this.teamFilter.length < 3) {
+      if (!this.teamFilter || this.teamFilter.length < 2) {
         return this.allTeams
       }
       const fltr = this.teamFilter.toLowerCase()
