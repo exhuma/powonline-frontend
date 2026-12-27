@@ -8,7 +8,7 @@
         @click="goTo('previous')"
       >
         <state-icon
-          v-for="state in previousStates"
+          v-for="state in inTeamOrder(previousStates)"
           :state="state.state"
           :class="state.ageClass"
           :key="`${state.team}-previous`"
@@ -122,7 +122,7 @@
         @click="goTo('next')"
       >
         <state-icon
-          v-for="state in nextStates"
+          v-for="state in inTeamOrder(nextStates)"
           :class="state.ageClass"
           :state="state.state"
           :key="`${state.team}-next`"
@@ -140,6 +140,7 @@ import {
   lastStateChange,
   lastScoreChange,
   lastQuestionnaireScoreChange,
+  liveTeams,
   questionnaireScores
 } from '@/composables/useRealtimeStream'
 import type { StateChangePayload } from '@/composables/useRealtimeStream'
@@ -217,7 +218,7 @@ const StationDashboard = defineComponent({
       stopHandles.length = 0
     }
 
-    return { registerCallbacks, stopWatchers, questionnaireScores }
+    return { registerCallbacks, stopWatchers, liveTeams, questionnaireScores }
   },
 
   data() {
@@ -331,6 +332,16 @@ const StationDashboard = defineComponent({
   },
 
   methods: {
+    /** By the order of the teams, and by name where that is the same. */
+    inTeamOrder(states: RelatedTeamEntryWithAge[]) {
+      // liveTeams follows changes of the order, only teams knows new names
+      const teams = [...this.liveTeams, ...this.teams]
+      const orderOf = (state: RelatedTeamEntryWithAge) =>
+        teams.find((t) => t.name === state.team)?.order ?? 0
+      return [...states].sort(
+        (a, b) => orderOf(a) - orderOf(b) || a.team.localeCompare(b.team)
+      )
+    },
     tickAgeClasses() {
       const tick = 60
       ;[...this.previousStates, ...this.nextStates].forEach((entry) => {
